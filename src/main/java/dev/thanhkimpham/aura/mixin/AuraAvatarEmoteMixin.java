@@ -22,9 +22,11 @@ public abstract class AuraAvatarEmoteMixin {
         // Seated defeated pose against the temporary blackboard.
         // This changes the third-person renderer only, never the hitbox.
         float settle=Math.min(1f,t*7.5f);
-        // Lower hips right onto the floor instead of a shallow crouch.
-        // Geometry is cosmetic: actual collision remains vanilla for safety.
-        pose.translate(0,-0.82f*settle,0.22f*settle);
-        pose.mulPose(Axis.XP.rotationDegrees(-12f*settle));
+        // Humanoid hip is around 0.95 blocks above feet. A horizontal leg
+        // needs the hip roughly 0.4 blocks above the floor, NOT 0.13.
+        // The old -0.82 translation buried legs and torso underground.
+        // Tilt is handled predominantly by body/head bones below.
+        pose.translate(0,-0.51f*settle,0.11f*settle);
+        pose.mulPose(Axis.XP.rotationDegrees(-5f*settle));
     }
 }

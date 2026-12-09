@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -46,15 +45,15 @@ public final class AuraEmotes {
             if(!board.isRemoved())board.discard();
     }
     private static List<Display.BlockDisplay> createBlackboard(ServerLevel level,Vec3 anchor,Vec3 forward){
-        // Meme backdrop: white wall BELOW; plain dark blackboard ABOVE.
-        // No lettering, checkerboard, chess pieces, furniture or world changes.
+        // Meme backdrop: EXACTLY ONE block of light gray wall at the
+        // base, then a plain blackboard above. No labels or chess grid.
         List<Display.BlockDisplay> displays=new ArrayList<>();
         Vec3 right=new Vec3(-forward.z,0,forward.x);
         Vec3 center=anchor.subtract(forward.scale(1.25));
-        for(int row=0;row<5;row++)for(int col=0;col<5;col++){
+        for(int row=0;row<4;row++)for(int col=0;col<5;col++){
             Vec3 point=center.add(right.scale(col-2)).add(0,row,0);
             Display.BlockDisplay display=new Display.BlockDisplay(EntityType.BLOCK_DISPLAY,level);
-            display.setBlockState(row<2?Blocks.WHITE_CONCRETE.defaultBlockState()
+            display.setBlockState(row==0?Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState()
                 :Blocks.BLACK_CONCRETE.defaultBlockState());
             display.setPos(point.x,point.y,point.z);
             display.setNoGravity(true);

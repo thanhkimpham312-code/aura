@@ -20,12 +20,14 @@ public abstract class AuraHumanoidEmoteMixin {
         float chess=AuraEmoteClient.progress(player.id,SpecialAura.I_HATE_CHESS.ordinal());
         if(chess>=0f){
             float weight=Math.min(1f,chess*5);
-            model.body.xRot=0.20f*weight;
-            model.head.xRot=0.52f*weight;
-            model.rightArm.xRot=0.42f*weight;
-            model.leftArm.xRot=0.42f*weight;
-            model.rightLeg.xRot=-1.55f*weight;
-            model.leftLeg.xRot=-1.55f*weight;
+            // Seated on ground: thighs extended forward, torso and head
+            // slumped, hands hanging down like the meme reference.
+            model.body.xRot=0.33f*weight;
+            model.head.xRot=0.60f*weight;
+            model.rightArm.xRot=0.58f*weight;
+            model.leftArm.xRot=0.58f*weight;
+            model.rightLeg.xRot=-1.50f*weight;
+            model.leftLeg.xRot=-1.50f*weight;
             return;
         }
         float rook=AuraEmoteClient.progress(player.id,SpecialAura.TOUCH_ME_MAGNUS.ordinal());

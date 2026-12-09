@@ -1,36 +1,21 @@
-# Optional licensed music for Special Aura
+# Aura Special Aura audio setup (v0.3.3)
 
-The source package does **not** contain ELECTROSOULS or any recording of “Touch Me Magnus” and does not grant a license to use them. The default sounds for Special Aura are original mod-owned loops. The two Special Aura sound events are:
+The official songs/voice from YouTube **are not in the public mod JAR**. The existing music you heard is an original fallback track, so it cannot match YouTube audio.
 
-- `aura:special_electrosouls` — intended for I HATE CHESS (Bobby Fischer)
-- `aura:special_touch_me_magnus` — intended for TOUCH ME MAGNUS (GothamChess)
+## Ready-to-fill resource pack
 
-To make them play your **own recordings or properly licensed audio**, create a separate Minecraft resource pack that provides the appropriate `.ogg` files and maps these two sound events to them. Keep the pack separate from the mod; obtain all necessary music rights for any public redistribution.
+Open [music-pack-template](../music-pack-template/) in this repository. It includes a valid Minecraft **1.21.11** `pack.mcmeta` (resource format **75.0**) and `assets/aura/sounds.json` registering these exact files:
 
-Example resource-pack directory (after you've legally obtained and converted audio to OGG):
+| In-game use | Put licensed/authorized OGG at |
+| --- | --- |
+| I HATE CHESS soundtrack | `assets/aura/sounds/custom/electrosouls.ogg` |
+| TOUCH ME MAGNUS soundtrack | `assets/aura/sounds/custom/touch_me_magnus.ogg` |
+| TOUCH ME MAGNUS quote | `assets/aura/sounds/custom/rook_original.ogg` |
 
-```
-Aura-My-Licensed-Music/
-  pack.mcmeta
-  assets/aura/sounds.json
-  assets/aura/sounds/special/electrosouls.ogg
-  assets/aura/sounds/special/touch_me_magnus.ogg
-```
+Convert your own or authorized original recording into OGG Vorbis format. An original YouTube URL is not itself permission to download/redistribute its audio. Do not publish the raw recordings to the public repository without permission.
 
-In `assets/aura/sounds.json`, include the full mappings below to preserve all mod-owned normal sounds:
+Activate the resource pack in Minecraft Options → Resource Packs, or press F3+T after editing. Make sure Aura Music is ON (key 2) and **Jukebox/Note Blocks** volume plus Master volume are not muted.
 
-```json
-{
-  "phonk_night_drive": {"sounds": [{"name": "aura:phonk_night_drive", "stream": true}]},
-  "phonk_cowbell_rush": {"sounds": [{"name": "aura:phonk_cowbell_rush", "stream": true}]},
-  "phonk_void_drift": {"sounds": [{"name": "aura:phonk_void_drift", "stream": true}]},
-  "special_electrosouls": {"sounds": [{"name": "aura:special/electrosouls", "stream": true}]},
-  "special_touch_me_magnus": {"sounds": [{"name": "aura:special/touch_me_magnus", "stream": true}]}
-}
-```
+The clip sound event `aura:rook_sacrifice_voice` fires when TOUCH ME MAGNUS emote starts. As the original voice file is omitted, the emote is silent until `rook_original.ogg` is provided in an enabled resource pack; it is **not** an emote crash.
 
-Create a compatible `pack.mcmeta` for your installed Minecraft version, put the pack under `resourcepacks`, and enable it in game. The Special Aura automatically uses the appropriate slot, and the Settings menu can silence it.
-
-## Original "He sacrifices THE ROOK!" clip (v0.3.2)
-
-The synthetic AI voice is no longer used. The mod intentionally does not redistribute the original voice recording. To hear the exact clip, obtain permission to use it and put an OGG sound in a resource pack at `assets/aura/sounds/custom/rook_original.ogg`. The mod's `rook_sacrifice_voice` event now points at that path. Without the original file, the spoken line is silent (no AI substitute). Keep any original copyrighted recording out of public repository builds unless redistribution is authorized.
+Resource packs in Minecraft use `assets/aura/sounds.json` to map sound events to OGG files, with streaming on for long music recordings. <https://minecraft.wiki/w/Sounds.json>
