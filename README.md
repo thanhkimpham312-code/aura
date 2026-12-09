@@ -1,5 +1,5 @@
-# Aura Mod
+# Aura Mod v0.3.1 — nguồn đang được nhập
 
-Standalone Minecraft 1.21.11 Fabric mod.
+GitHub Actions sẽ tự giải nén bộ mã nguồn Aura đầy đủ vào repository và build JAR.
 
-Source import is being prepared. The initial import will be expanded into the repository by GitHub Actions.
+Aura riêng biệt với Buff, Skill and Spell. Minecraft 1.21.11 · Fabric.
