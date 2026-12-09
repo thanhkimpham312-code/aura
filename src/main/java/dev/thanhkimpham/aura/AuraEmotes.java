@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -15,6 +16,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 
 /** Persist emotes until the player presses Shift; visual-only, no block placement. */
@@ -72,8 +74,14 @@ public final class AuraEmotes {
         List<Display.BlockDisplay> board=aura==SpecialAura.I_HATE_CHESS
             ?createBlackboard(level,p.position(),forward):List.of();
         ACTIVE.put(p.getUUID(),new Emote(aura,now,p.position(),forward,board));
-        if(aura==SpecialAura.TOUCH_ME_MAGNUS)
-            level.playSound(null,p.blockPosition(),AuraSounds.ROOK_SACRIFICE,SoundSource.PLAYERS,1.2f,1f);
+        if(aura==SpecialAura.TOUCH_ME_MAGNUS){
+            // Always audible in vanilla, even without original-voice resource pack.
+            level.playSound(null,p.blockPosition(),SoundEvents.EXPERIENCE_ORB_PICKUP,
+                SoundSource.PLAYERS,0.95f,0.7f);
+            // Exact original spoken meme clip, if properly supplied by resource pack.
+            level.playSound(null,p.blockPosition(),AuraSounds.ROOK_SACRIFICE,
+                SoundSource.PLAYERS,1.2f,1f);
+        }
         notifyViewers(p,aura.ordinal());
     }
     public static void tick(ServerPlayer p){
@@ -92,6 +100,10 @@ public final class AuraEmotes {
         Vec3 center=emote.anchor().add(emote.forward().scale(1.35)).add(0,0.5,0);
         int light=0xFF3C4147,shadow=0xFF090B0D; // Rook must be BLACK.
         if(elapsed>=42){
+            // The rook has a clear impact cue even if the optional spoken
+            // original recording is unavailable. Never substitute AI speech.
+            if(elapsed==44) level.playSound(null,BlockPos.containing(center),
+                SoundEvents.ANVIL_LAND,SoundSource.PLAYERS,0.6f,1.4f);
             // Rook collapses into a shower of particles: visual sacrifice, no item cost.
             level.sendParticles(new DustParticleOptions(0xFF141414,1.3f),
                 center.x,center.y+1.2,center.z,90,0.8,1.0,0.8,0.14);
