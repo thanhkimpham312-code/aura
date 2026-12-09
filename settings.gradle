@@ -4,6 +4,11 @@ pluginManagement {
             name = 'Fabric'
             url = 'https://maven.fabricmc.net/'
         }
+        // Reliable Maven Central mirror for GitHub runners (avoids 429 throttling).
+        maven {
+            name = 'Google Maven Central Mirror'
+            url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+        }
         mavenCentral()
         gradlePluginPortal()
     }
