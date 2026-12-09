@@ -33,7 +33,8 @@ jobs:
           unzip -Z1 "$JAR" | grep -Fx 'dev/thanhkimpham/aura/AuraMod.class'
           unzip -Z1 "$JAR" | grep -Fx 'dev/thanhkimpham/aura/AuraEmotes.class'
           unzip -Z1 "$JAR" | grep -Fx 'dev/thanhkimpham/aura/client/AuraMusicClient.class'
-          unzip -Z1 "$JAR" | grep -Fx 'assets/aura/sounds/rook_sacrifice_voice.ogg'
+          # No generated/third-party voice is bundled: original clip is resource-pack only.
+          if unzip -Z1 "$JAR" | grep -Fx 'assets/aura/sounds/rook_sacrifice_voice.ogg'; then exit 1; fi
           unzip -Z1 "$JAR" | grep -Fx 'assets/aura/sounds/phonk_night_drive.ogg'
           unzip -Z1 "$JAR" | grep -Fx 'dev/thanhkimpham/aura/mixin/AuraAvatarEmoteMixin.class'
           unzip -t "$JAR" | tail -1
