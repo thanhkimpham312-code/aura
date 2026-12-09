@@ -34,8 +34,9 @@ public final class AuraMod implements ModInitializer {
                     Component.translatable(AuraStyle.fromIndex(next).translationKey())),true);
                 AuraScore.update(player);
             }
-            case 2 -> SpecialAuraManager.cycle(player); // Settings-only special equip.
+            case 2 -> {AuraEmotes.stop(player);SpecialAuraManager.cycle(player);}
             case 3 -> AuraEmotes.start(player); // Emote bound to keyboard 3.
+            case 4 -> AuraEmotes.stop(player); // Only Shift ends the emote.
             default -> {} // There is no toggle-off action.
         }
     });

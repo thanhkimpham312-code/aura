@@ -22,8 +22,9 @@ public abstract class AuraAvatarEmoteMixin {
         // Seated defeated pose against the temporary blackboard.
         // This changes the third-person renderer only, never the hitbox.
         float settle=Math.min(1f,t*7.5f);
-        settle=Math.min(settle,(1f-t)*8f);
-        pose.translate(0,-0.40f*settle,0.04f*settle);
-        pose.mulPose(Axis.XP.rotationDegrees(-15f*settle));
+        // Lower hips right onto the floor instead of a shallow crouch.
+        // Geometry is cosmetic: actual collision remains vanilla for safety.
+        pose.translate(0,-0.82f*settle,0.22f*settle);
+        pose.mulPose(Axis.XP.rotationDegrees(-12f*settle));
     }
 }

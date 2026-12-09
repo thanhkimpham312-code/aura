@@ -50,12 +50,15 @@ public final class SpecialAuraItems {
         @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
             if(level.isClientSide())return InteractionResult.SUCCESS;
             if(!(player instanceof ServerPlayer p))return InteractionResult.PASS;
-            if(!SpecialAuraManager.learnAndEquip(p,type)) {
-                p.displayClientMessage(Component.literal("Da mo khoa Special Aura nay"),true);
-                return InteractionResult.FAIL;
+            // Cards are retained as reusable toggles. The first use unlocks
+            // and equips; later uses of the SAME card toggle Normal/Special.
+            if(!SpecialAuraManager.owns(p,type)){
+                SpecialAuraManager.learnAndEquip(p,type);
+                p.displayClientMessage(Component.literal("Mo khoa: "+type.title+" (10,000 AURA)"),false);
+            }else{
+                SpecialAura chosen=SpecialAuraManager.equipped(p);
+                SpecialAuraManager.equip(p,chosen==type?SpecialAura.NONE:type);
             }
-            if(!player.isCreative())player.getItemInHand(hand).shrink(1);
-            p.displayClientMessage(Component.literal("Mo khoa: "+type.title+" (10,000 AURA)"),false);
             return InteractionResult.SUCCESS;
         }
     }

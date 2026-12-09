@@ -43,6 +43,6 @@ jobs:
       - name: Upload Aura JAR
         uses: actions/upload-artifact@v4
         with:
-          name: aura-fabric-0.3.1
+          name: aura-fabric-0.3.2
           path: dist/
           if-no-files-found: error

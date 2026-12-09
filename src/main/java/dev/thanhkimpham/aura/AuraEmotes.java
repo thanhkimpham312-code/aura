@@ -18,32 +18,44 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.sounds.SoundSource;
 
-/** 3-second visual emotes. No blocks are placed, no NPCs spawned and no griefing. */
+/** Persist emotes until the player presses Shift; visual-only, no block placement. */
 public final class AuraEmotes {
     private AuraEmotes() {}
-    public static final int DURATION=65;
-    private static final int COOLDOWN=240;
-    private record Emote(SpecialAura aura,long start,Vec3 anchor,Vec3 forward,List<Display.BlockDisplay> board){}
+     private record Emote(SpecialAura aura,long start,Vec3 anchor,Vec3 forward,List<Display.BlockDisplay> board){}
     private static final Map<UUID,Emote> ACTIVE=new HashMap<>();
-    private static final Map<UUID,Long> LAST=new HashMap<>();
 
     public static void leave(ServerPlayer player){
-        dispose(ACTIVE.remove(player.getUUID()));LAST.remove(player.getUUID());
+        stop(player);
+    }
+    private static void notifyViewers(ServerPlayer p,int emoteIndex){
+        AuraEmotePayload event=new AuraEmotePayload(p.getId(),emoteIndex);
+        for(ServerPlayer viewer:PlayerLookup.tracking(p))
+            if(ServerPlayNetworking.canSend(viewer,AuraEmotePayload.ID))
+                ServerPlayNetworking.send(viewer,event);
+        if(ServerPlayNetworking.canSend(p,AuraEmotePayload.ID))
+            ServerPlayNetworking.send(p,event);
+    }
+    public static void stop(ServerPlayer p){
+        if(ACTIVE.remove(p.getUUID()) instanceof Emote old){
+            dispose(old);
+            notifyViewers(p,-1);
+        }
     }
     private static void dispose(Emote emote){
         if(emote!=null)for(Display.BlockDisplay board:emote.board())
             if(!board.isRemoved())board.discard();
     }
     private static List<Display.BlockDisplay> createBlackboard(ServerLevel level,Vec3 anchor,Vec3 forward){
-        // Black concrete displays: blackboard ONLY, no lettering, chess grid,
-        // furniture, or permanent blocks. The displays have no collisions.
+        // Meme backdrop: white wall BELOW; plain dark blackboard ABOVE.
+        // No lettering, checkerboard, chess pieces, furniture or world changes.
         List<Display.BlockDisplay> displays=new ArrayList<>();
         Vec3 right=new Vec3(-forward.z,0,forward.x);
         Vec3 center=anchor.subtract(forward.scale(1.25));
-        for(int row=0;row<3;row++)for(int col=0;col<5;col++){
-            Vec3 point=center.add(right.scale(col-2)).add(0,row+0.8,0);
+        for(int row=0;row<5;row++)for(int col=0;col<5;col++){
+            Vec3 point=center.add(right.scale(col-2)).add(0,row,0);
             Display.BlockDisplay display=new Display.BlockDisplay(EntityType.BLOCK_DISPLAY,level);
-            display.setBlockState(Blocks.BLACK_CONCRETE.defaultBlockState());
+            display.setBlockState(row<2?Blocks.WHITE_CONCRETE.defaultBlockState()
+                :Blocks.BLACK_CONCRETE.defaultBlockState());
             display.setPos(point.x,point.y,point.z);
             display.setNoGravity(true);
             if(level.addFreshEntity(display))displays.add(display);
@@ -54,21 +66,16 @@ public final class AuraEmotes {
         SpecialAura aura=SpecialAuraManager.equipped(p);
         if(aura==SpecialAura.NONE||!(p.level() instanceof ServerLevel level))return;
         long now=level.getGameTime();
-        if(now-LAST.getOrDefault(p.getUUID(),-99999L)<COOLDOWN)return;
+        if(ACTIVE.containsKey(p.getUUID()))return; // Emote ends only on Shift.
         Vec3 look=p.getLookAngle().multiply(1,0,1);
         if(look.lengthSqr()<0.01)look=new Vec3(0,0,1);
-        dispose(ACTIVE.remove(p.getUUID()));
         Vec3 forward=look.normalize();
         List<Display.BlockDisplay> board=aura==SpecialAura.I_HATE_CHESS
             ?createBlackboard(level,p.position(),forward):List.of();
         ACTIVE.put(p.getUUID(),new Emote(aura,now,p.position(),forward,board));
         if(aura==SpecialAura.TOUCH_ME_MAGNUS)
             level.playSound(null,p.blockPosition(),AuraSounds.ROOK_SACRIFICE,SoundSource.PLAYERS,1.2f,1f);
-        LAST.put(p.getUUID(),now);
-        AuraEmotePayload event=new AuraEmotePayload(p.getId(),aura.ordinal());
-        for(ServerPlayer viewer:PlayerLookup.tracking(p))
-            if(ServerPlayNetworking.canSend(viewer,AuraEmotePayload.ID))ServerPlayNetworking.send(viewer,event);
-        if(ServerPlayNetworking.canSend(p,AuraEmotePayload.ID))ServerPlayNetworking.send(p,event);
+        notifyViewers(p,aura.ordinal());
     }
     public static void tick(ServerPlayer p){
         Emote emote=ACTIVE.get(p.getUUID());
@@ -77,19 +84,20 @@ public final class AuraEmotes {
             dispose(ACTIVE.remove(p.getUUID()));return;
         }
         int elapsed=(int)(level.getGameTime()-emote.start());
-        if(elapsed>=DURATION){dispose(ACTIVE.remove(p.getUUID()));return;}
+        // The pose remains indefinitely, but the rook is sacrificed once.
         if(elapsed%4!=0)return;
-        if(emote.aura()==SpecialAura.TOUCH_ME_MAGNUS)rookSacrifice(level,emote,elapsed);
+        if(emote.aura()==SpecialAura.TOUCH_ME_MAGNUS && elapsed<=55)
+            rookSacrifice(level,emote,elapsed);
     }
     private static void rookSacrifice(ServerLevel level,Emote emote,int elapsed){
         Vec3 center=emote.anchor().add(emote.forward().scale(1.35)).add(0,0.5,0);
-        int light=0xFFF0F0FF,shadow=0xFF7135CB;
+        int light=0xFF3C4147,shadow=0xFF090B0D; // Rook must be BLACK.
         if(elapsed>=42){
             // Rook collapses into a shower of particles: visual sacrifice, no item cost.
-            level.sendParticles(ParticleTypes.REVERSE_PORTAL,center.x,center.y+1.2,center.z,
-                90,0.8,1.0,0.8,0.14);
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK,center.x,center.y+1.2,center.z,
-                45,0.55,0.8,0.55,0.2);
+            level.sendParticles(new DustParticleOptions(0xFF141414,1.3f),
+                center.x,center.y+1.2,center.z,90,0.8,1.0,0.8,0.14);
+            level.sendParticles(ParticleTypes.SMOKE,center.x,center.y+1.2,center.z,
+                45,0.55,0.8,0.55,0.1);
             return;
         }
         for(int row=0;row<9;row++){

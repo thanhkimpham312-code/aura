@@ -21,6 +21,7 @@ public final class AuraClient implements ClientModInitializer {
     private static final KeyMapping SETTINGS=key("settings",InputConstants.KEY_2);
     private static final KeyMapping EMOTE=key("special_emote",InputConstants.KEY_3);
     private static int equippedSpecial,ownedMask;
+    private static boolean shiftWasDown;
     public static boolean hasAnySpecial(){return ownedMask!=0;}
     public static String specialName(){
         SpecialAura type=SpecialAura.fromIndex(equippedSpecial);
@@ -44,9 +45,17 @@ public final class AuraClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client->{
             if(client.player==null){
                 AuraMusicClient.disconnect();AuraHudClient.disconnect();
-                AuraEmoteClient.clear();equippedSpecial=0;ownedMask=0;return;
+                AuraEmoteClient.clear();equippedSpecial=0;ownedMask=0;
+                shiftWasDown=false;return;
             }
             AuraMusicClient.update();
+            // Sneak (Shift) is the ONLY normal emote exit; send stop once
+            // per key press, even when the player's held pose is unchanged.
+            boolean shiftDown=client.options.keyShift.isDown();
+            if(shiftDown&&!shiftWasDown && AuraEmoteClient.active(client.player.getId())
+                    && ClientPlayNetworking.canSend(AuraActionPayload.ID))
+                ClientPlayNetworking.send(new AuraActionPayload(4));
+            shiftWasDown=shiftDown;
             if(client.screen!=null)return;
             while(SETTINGS.consumeClick())client.setScreen(new AuraSettingsScreen(null));
             if(!ClientPlayNetworking.canSend(AuraActionPayload.ID))return;

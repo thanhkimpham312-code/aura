@@ -19,17 +19,18 @@ public abstract class AuraHumanoidEmoteMixin {
         HumanoidModel<?> model=(HumanoidModel<?>)(Object)this;
         float chess=AuraEmoteClient.progress(player.id,SpecialAura.I_HATE_CHESS.ordinal());
         if(chess>=0f){
-            float weight=Math.max(0f,Math.min(1f,Math.min(chess*5,(1f-chess)*6)));
-            model.head.xRot=0.35f*weight;
-            model.rightArm.xRot=0.25f*weight;
-            model.leftArm.xRot=0.22f*weight;
-            model.rightLeg.xRot=-1.35f*weight;
-            model.leftLeg.xRot=-1.35f*weight;
+            float weight=Math.min(1f,chess*5);
+            model.body.xRot=0.20f*weight;
+            model.head.xRot=0.52f*weight;
+            model.rightArm.xRot=0.42f*weight;
+            model.leftArm.xRot=0.42f*weight;
+            model.rightLeg.xRot=-1.55f*weight;
+            model.leftLeg.xRot=-1.55f*weight;
             return;
         }
         float rook=AuraEmoteClient.progress(player.id,SpecialAura.TOUCH_ME_MAGNUS.ordinal());
         if(rook>=0f){
-            float weight=Math.max(0f,Math.min(1f,Math.min(rook*5,(1f-rook)*6)));
+            float weight=Math.min(1f,rook*5);
             model.rightArm.xRot=-1.7f*weight;
             model.leftArm.xRot=0.05f*weight;
             model.head.xRot=-0.20f*weight;

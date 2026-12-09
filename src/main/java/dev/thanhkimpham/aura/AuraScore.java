@@ -8,7 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.damagesource.DamageTypes;
 
@@ -64,7 +64,9 @@ public final class AuraScore {
             add(hurt, -Math.max(1, Math.round(taken * 5f)));
         }
         if (!(source.getEntity() instanceof ServerPlayer attacker) || attacker == victim) return;
-        if (!(victim instanceof Monster) && !(victim instanceof ServerPlayer)) return;
+        // Count confirmed hits on ANY living target, not only Monster subclasses.
+        // The target may be an animal, golem, humanoid mob or another player.
+        if(!attacker.isAlive()||attacker.isCreative()||attacker.isSpectator())return;
         if (victim instanceof ServerPlayer target && (target.isCreative() || target.isSpectator())) return;
         long now = attacker.level().getGameTime();
         Map<UUID, Long> attacked = HIT_COOLDOWNS.computeIfAbsent(attacker.getUUID(),
@@ -74,6 +76,7 @@ public final class AuraScore {
         attacked.put(victim.getUUID(), now);
         if (attacked.size() > 128) attacked.entrySet().removeIf(e -> now - e.getValue() > 100L);
         add(attacker, HIT_GAIN);
+        attacker.displayClientMessage(Component.literal("+10 Aura"),true);
         // A genuine aerial Mace hit grants a separate bonus, not a free passive multiplier.
         if (attacker.getMainHandItem().is(Items.MACE) && source.is(DamageTypes.MACE_SMASH))
             add(attacker, AERIAL_MACE_GAIN);

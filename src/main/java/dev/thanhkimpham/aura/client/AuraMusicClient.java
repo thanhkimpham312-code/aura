@@ -66,7 +66,7 @@ public final class AuraMusicClient {
         if(client.player==null||targetVolume()<0.001f){stop();return;}
         if(loop==null||playingIndex!=specialIndex){
             stop();loop=new AuraLoopSound(AuraSounds.background(
-                SpecialAura.fromIndex(specialIndex)));
+                SpecialAura.fromIndex(specialIndex)),targetVolume());
             playingIndex=specialIndex;
             client.getSoundManager().play(loop);
         }
@@ -78,11 +78,13 @@ public final class AuraMusicClient {
     }
     private static final class AuraLoopSound extends AbstractTickableSoundInstance {
         private float target;
-        AuraLoopSound(SoundEvent event){
-            super(event,SoundSource.MUSIC,RandomSource.create());
+        AuraLoopSound(SoundEvent event,float initialVolume){
+            // Do not depend on the vanilla Music slider (often set to 0).
+            // The in-mod Settings + Jukebox/Note Blocks slider control volume.
+            super(event,SoundSource.RECORDS,RandomSource.create());
             this.looping=true;this.delay=0;this.relative=true;
             this.attenuation=SoundInstance.Attenuation.NONE;
-            this.volume=0.01f;this.pitch=1f;
+            this.volume=initialVolume;this.target=initialVolume;this.pitch=1f;
         }
         void setTargetVolume(float v){target=v;}
         @Override public void tick(){volume+=(target-volume)*0.075f;}

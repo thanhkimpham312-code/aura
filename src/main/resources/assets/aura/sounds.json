@@ -42,7 +42,7 @@
   "rook_sacrifice_voice": {
     "sounds": [
       {
-        "name": "aura:rook_sacrifice_voice",
+        "name": "aura:custom/rook_original",
         "stream": false
       }
     ]

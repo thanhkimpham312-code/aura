@@ -1,4 +1,14 @@
-# Aura Mod v0.3.1 — Chess meme emotes (Minecraft 1.21.11 Fabric)
+# Aura Mod v0.3.2 — combat, music, chess emote fixes
+
+- I HATE CHESS: player sits much lower on the floor, legs extended; backdrop has a **white wall below** and a **plain blackboard above** (no writing, chess grid or text).
+- Press **3** to start either special emote, then press **Shift** to end it. No cooldown or auto-expiry; first 2.5s of TOUCH ME MAGNUS show a **black rook** that dissolves once, but the raised-hand pose remains until Shift.
+- Reusable special cards: use once to unlock/equip; use the same card again to return to regular Aura; the card is not consumed.
+- Scoring: +10 Aura for server-confirmed damaging hits on any living enemy/creature, not only Monster subclass. Includes action-bar confirmation.
+- Music: original included phonk loops play through **Jukebox / Note Blocks** sound channel, not Minecraft's Music volume slider. In-mod Settings (key 2) still control phonk enable and volume.
+- ROOK voice: no AI recording bundled or played. Exact original audio can be installed separately **with permission** via client resource pack; see docs/CUSTOM_MUSIC.md.
+- Ordinary Aura max 1000; Special overlay 10000; ranks, loot, menu and damage zone unchanged.
+
+## Previous version v0.3.1
 
 ## Updated chess meme emotes
 

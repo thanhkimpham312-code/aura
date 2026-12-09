@@ -30,3 +30,7 @@ In `assets/aura/sounds.json`, include the full mappings below to preserve all mo
 ```
 
 Create a compatible `pack.mcmeta` for your installed Minecraft version, put the pack under `resourcepacks`, and enable it in game. The Special Aura automatically uses the appropriate slot, and the Settings menu can silence it.
+
+## Original "He sacrifices THE ROOK!" clip (v0.3.2)
+
+The synthetic AI voice is no longer used. The mod intentionally does not redistribute the original voice recording. To hear the exact clip, obtain permission to use it and put an OGG sound in a resource pack at `assets/aura/sounds/custom/rook_original.ogg`. The mod's `rook_sacrifice_voice` event now points at that path. Without the original file, the spoken line is silent (no AI substitute). Keep any original copyrighted recording out of public repository builds unless redistribution is authorized.
