@@ -1,0 +1,48 @@
+name: Build Aura Fabric JAR
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup JDK 25 for Fabric Loom
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.8.2'
+      - name: Compile and package
+        run: gradle --no-daemon --stacktrace build
+      - name: Verify distributable
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="$(sed -n 's/^version=//p' gradle.properties)"
+          JAR="build/libs/aura-fabric-${VERSION}.jar"
+          test -s "$JAR"
+          unzip -Z1 "$JAR" | grep -Fx 'fabric.mod.json'
+          unzip -Z1 "$JAR" | grep -Fx 'dev/thanhkimpham/aura/AuraMod.class'
+          unzip -Z1 "$JAR" | grep -Fx 'dev/thanhkimpham/aura/AuraEmotes.class'
+          unzip -Z1 "$JAR" | grep -Fx 'dev/thanhkimpham/aura/client/AuraMusicClient.class'
+          unzip -Z1 "$JAR" | grep -Fx 'assets/aura/sounds/rook_sacrifice_voice.ogg'
+          unzip -Z1 "$JAR" | grep -Fx 'assets/aura/sounds/phonk_night_drive.ogg'
+          unzip -Z1 "$JAR" | grep -Fx 'dev/thanhkimpham/aura/mixin/AuraAvatarEmoteMixin.class'
+          unzip -t "$JAR" | tail -1
+          mkdir -p dist
+          cp "$JAR" dist/
+          (cd dist && sha256sum "$(basename "$JAR")" > SHA256SUMS.txt)
+      - name: Upload Aura JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: aura-fabric-0.3.1
+          path: dist/
+          if-no-files-found: error
