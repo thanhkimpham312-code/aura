@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "dev.thanhkimpham.aura.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": ["AuraAvatarEmoteMixin", "AuraHumanoidEmoteMixin"],
+  "injectors": {"defaultRequire": 1}
+}

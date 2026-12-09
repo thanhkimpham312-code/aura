@@ -1,0 +1,12 @@
+{
+  "key.category.aura.general": "Aura",
+  "style.aura.sky": "Thiên Không (xanh)",
+  "style.aura.ember": "Tàn Lửa (đỏ cam)",
+  "style.aura.void": "Hư Không (tím)",
+  "message.aura.style": "Kiểu Aura: %s",
+  "key.aura.settings": "Aura: Cài đặt (2)",
+  "key.aura.cycle_color": "Aura: Đổi màu (1)",
+  "key.aura.special_emote": "Special Aura: Emote (3)",
+  "item.aura.i_hate_chess_aura_card": "I HATE CHESS – Bobby Fischer [Aura đặc biệt]",
+  "item.aura.touch_me_magnus_aura_card": "TOUCH ME MAGNUS – GothamChess [Aura đặc biệt]"
+}

@@ -1,0 +1,50 @@
+{
+  "phonk_night_drive": {
+    "sounds": [
+      {
+        "name": "aura:phonk_night_drive",
+        "stream": true
+      }
+    ]
+  },
+  "phonk_cowbell_rush": {
+    "sounds": [
+      {
+        "name": "aura:phonk_cowbell_rush",
+        "stream": true
+      }
+    ]
+  },
+  "phonk_void_drift": {
+    "sounds": [
+      {
+        "name": "aura:phonk_void_drift",
+        "stream": true
+      }
+    ]
+  },
+  "special_electrosouls": {
+    "sounds": [
+      {
+        "name": "aura:phonk_night_drive",
+        "stream": true
+      }
+    ]
+  },
+  "special_touch_me_magnus": {
+    "sounds": [
+      {
+        "name": "aura:phonk_cowbell_rush",
+        "stream": true
+      }
+    ]
+  },
+  "rook_sacrifice_voice": {
+    "sounds": [
+      {
+        "name": "aura:rook_sacrifice_voice",
+        "stream": false
+      }
+    ]
+  }
+}

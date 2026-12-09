@@ -1,0 +1,12 @@
+{
+  "key.category.aura.general": "Aura",
+  "style.aura.sky": "Sky",
+  "style.aura.ember": "Ember",
+  "style.aura.void": "Void",
+  "message.aura.style": "Aura style: %s",
+  "key.aura.settings": "Aura: Settings (2)",
+  "key.aura.cycle_color": "Aura: Cycle color (1)",
+  "key.aura.special_emote": "Special Aura: Emote (3)",
+  "item.aura.i_hate_chess_aura_card": "I HATE CHESS – Bobby Fischer [Special Aura]",
+  "item.aura.touch_me_magnus_aura_card": "TOUCH ME MAGNUS – GothamChess [Special Aura]"
+}

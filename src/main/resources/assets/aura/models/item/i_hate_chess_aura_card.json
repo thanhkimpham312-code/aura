@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aura:item/i_hate_chess_aura_card"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "aura",
+  "version": "${version}",
+  "name": "Aura",
+  "description": "Player Aura progression, tiered area damage, boss bar and original phonk music.",
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "mixins": ["aura.mixins.json"],
+  "entrypoints": {
+    "main": [
+      "dev.thanhkimpham.aura.AuraMod"
+    ],
+    "client": [
+      "dev.thanhkimpham.aura.client.AuraClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
